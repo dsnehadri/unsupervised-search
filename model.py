@@ -11,7 +11,8 @@ class StepLightning(pl.LightningModule):
                  lr = 1e-3,
                  update_learning_rate = True,
                  tau_annealing = True,
-                 weights = None):
+                 weights = None,
+                 quantize_config = None):
         super().__init__()
 
         self.Encoder = model_blocks.Encoder(**encoder_config)
@@ -26,6 +27,10 @@ class StepLightning(pl.LightningModule):
         if weights: 
             ckpt = torch.load(weights,map_location=self.device)
             self.load_state_dict(ckpt["state_dict"])
+
+        if quantize_config is not None:
+            from quantized_model_blocks import QuantizedEncoder
+            self.Encoder = QuantizedEncoder(self.Encoder, quantize_config)
         
         self.save_hyperparameters()
 
