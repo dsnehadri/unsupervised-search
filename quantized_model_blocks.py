@@ -24,27 +24,22 @@ def make_fq(bits):
 
 #%%%%%%% Classes %%%%%%%%#
 
-class DNN_block(nn.Module):
+class QuantizedDNN_block(nn.Module):
 
-    def __init__(self, dimensions, normalize_input):
+    def __init__(self, original_block, bits=8):
+
 
         super().__init__()
-        input_dim = dimensions[0]
-        self.input_bn = nn.BatchNorm1d(input_dim) if normalize_input else None
+        self.input_bn = original_block.input_bn
+        self.net = original_block.net
 
-        layers = []
-        for iD, (dim_in, dim_out) in enumerate(zip(dimensions, dimensions[1:])):
-            if iD != len(dimensions[1:])-1:
-                layers.extend([
-                    nn.Linear(dim_in, dim_out),
-                    nn.LayerNorm(dim_out),
-                    nn.ReLU(),
-                ])
-            else:
-                layers.extend([
-                    nn.Linear(dim_in, dim_out),
-                ])
-        self.net = nn.Sequential(*layers)
+        self.fq_acts = nn.ModuleList()
+        self.fq_weights = nn.ModuleList()
+        
+        for module in self.net:
+            if isinstance(module, nn.Linear):
+                self.fq_acts.append(make_fq(bits))
+                self.fq_weights.append(make_fq(bits))
 
     def forward(self, x):
         if self.input_bn is not None:
