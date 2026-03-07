@@ -45,19 +45,22 @@ class QuantizedDNN_block(nn.Module):
         if self.input_bn is not None:
             x = self.input_bn(x.transpose(1,2)) # must transpose because batchnorm expects N,C,L rather than N,L,C like multihead
             x = x.transpose(1,2) # revert transpose
-        return self.net(x)
 
-class AttnBlock(nn.Module):
+        linear_idx = 0 
+        for module in self.net:
+            if isinstance(module, nn.Linear):
+                # get qunatized weights
+                w = self.fq_weights[linear_idx](module.weight)
+                # do linear op
+                x = nn.functional.linear(x, w, module.bias)
+                # quantize activation output
+                x = self.fq_acts[linear_idx](x)
+                linear_idx += 1
+            else:
+                #its either a layer norm or relu, pass through
+                x = module(x)
+        return x
 
-    def __init__(self,
-                 embed_dim = 4,
-                 num_heads = 1,
-                 attn_dropout = 0.1,
-                 add_bias_kv = True,
-                 kdim = None,
-                 vdim = None,
-                 ffwd_dims = [16,16],
-                 ffwd_dropout = 0):
         super().__init__()
         
         # multihead attention
