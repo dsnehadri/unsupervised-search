@@ -61,27 +61,25 @@ class QuantizedDNN_block(nn.Module):
                 x = module(x)
         return x
 
+class QuantizedAttnBlock(nn.Module):
+
+    def __init__(self, original_block, bits = 8):
         super().__init__()
         
         # multihead attention
-        self.attn = nn.MultiheadAttention(embed_dim, num_heads, dropout=attn_dropout, add_bias_kv=add_bias_kv, batch_first=True, kdim=kdim, vdim=vdim)
+        self.attn = original_block.attn
+        self.post_attn_norm = original_block.post_attn_norm
+        self.ffwd = original_block.ffwd
+        self.post_ffwd_norm = original_block.post_ffwd_norm
 
-        # normalization after attn
-        self.post_attn_norm = nn.LayerNorm(embed_dim)
+        self.fq_attn_out = make_fq(bits)
 
-        # feed forward
-        self.ffwd, input_dim = [], embed_dim
-        for i, dim in enumerate(ffwd_dims):
-            self.ffwd.extend([
-                nn.Linear(input_dim, dim),
-                nn.LayerNorm(dim),
-                nn.ReLU(),
-            ])
-            input_dim = dim
-        self.ffwd = nn.Sequential(*self.ffwd)
-        
-        # normalization after ffwd
-        self.post_ffwd_norm = nn.LayerNorm(ffwd_dims[-1]) if ffwd_dims[-1] == embed_dim else None        
+        self.fq_ffwd_acts = nn.ModuleList()
+        self.fq_ffwd_weights = nn.ModuleList()
+        for module in self.ffwd:
+            if isinstance(module, nn.Linear):
+                self.fq_ffwd_acts.append(make_fq(bits))
+                self.fq_ffwd_weights.append(make_fq(bits))      
 
     def forward(self, Q, K, V, key_padding_mask, attn_mask):
         ''' 
@@ -94,6 +92,8 @@ class QuantizedDNN_block(nn.Module):
         # attention
         V, _ = self.attn(query=Q, key=K, value=V, key_padding_mask=key_padding_mask, attn_mask = attn_mask, need_weights=False)
 
+        V = self.fq_attn_out(V)
+
         # skip connection & norm
         if V.shape == residual.shape:
             V = V + residual
@@ -101,7 +101,16 @@ class QuantizedDNN_block(nn.Module):
 
         # feed forward & skip connection & norm
         residual = V
-        V = self.ffwd(V)
+        linear_idx = 0
+        for module in self.ffwd:
+            if isinstance(module, nn.Linear):
+                w = self.fq_ffwd_weights[linear_idx](module.weight)
+                V = nn.functional.linear(V, w, module.bias)
+                V = self.fq_ffwd_acts[linear_idx](V)
+                linear_idx += 1
+            else:
+                V = module(V)
+
         V = V + residual
         V = self.post_ffwd_norm(V)
 
