@@ -116,45 +116,46 @@ class QuantizedAttnBlock(nn.Module):
 
         return V
 
-class Encoder(nn.Module):
+class QuantizedEncoder(nn.Module):
 
-    def __init__(self, embed_input_dim, embed_nlayers, embed_dim, mlp_input_dim, mlp_nlayers, mlp_dim, attn_blocks_n, attn_block_num_heads, attn_block_ffwd_on, attn_block_ffwd_nlayers, attn_block_ffwd_dim, gumbel_softmax_config, out_dim, doWij, ae_dim, ae_depth, do_gumbel, mass_scale):
-
+    def __init__(self, original_encoder, bit_config):
         super().__init__()
 
         # number of target (T) objects (g1,g2,ISR)
-        self.T = out_dim
+        self.T = original_encoder.T
 
         # embed, In -> Out : J,C -> J,E
-        self.embed = DNN_block([embed_input_dim] + (embed_nlayers+1)*[embed_dim], normalize_input=True)
-
         # position encoding based on (eta,cos(phi),sin(phi))
-        self.doWij = doWij
+        self.doWij = original_encoder.doWij
+        self.do_gumbel = original_encoder.do_gumbel
+        self.mass_scale = original_encoder.mass_scale
+        self.gumbel_softmax_config = original_encoder.gumbel_softmax_config
+
+        self.embed = QuantizedDNN_block(original_encoder.embed, bits = bit_config["embed"])
+
         if self.doWij:
-            # MLP for Wij
-            mlp_dimensions = [mlp_input_dim] + mlp_nlayers*[mlp_dim] + [1]
-            self.mlp = DNN_block(mlp_dimensions, normalize_input=False)
+            self.mlp = QuantizedDNN_block(original_encoder.mlp, bits = bit_config["mlp"])
 
-        # object attention blocks, In -> Out : J,E -> J,E
-        ffwd_dims = [[attn_block_ffwd_dim]*attn_block_ffwd_nlayers + [embed_dim]] * attn_blocks_n
-        self.obj_blocks = nn.ModuleList([AttnBlock(embed_dim=embed_dim, num_heads=attn_block_num_heads, ffwd_dims=ffwd_dims[cfg]) for cfg in range(attn_blocks_n)])
-        
-        # candidate attention blocks, In -> Out : T,E -> T,E
-        self.gumbel_softmax_config = gumbel_softmax_config
-        self.cand_blocks = nn.ModuleList([AttnBlock(embed_dim=embed_dim, num_heads=attn_block_num_heads, ffwd_dims=ffwd_dims[cfg]) for cfg in range(attn_blocks_n)])
-        
-        # cross attention blocks, In -> Out : J,E -> J,E
-        self.cross_blocks = nn.ModuleList([AttnBlock(embed_dim=embed_dim, num_heads=attn_block_num_heads, ffwd_dims=ffwd_dims[cfg]) for cfg in range(attn_blocks_n)])
+        self.obj_blocks = nn.ModuleList([
+            QuantizedAttnBlock(block, bits = bit_config["attn"])
+            for block in original_encoder.obj_blocks
+        ])
 
-        # build candidates from T scores: J,E -> T,E
-        
-        # autoencoder blocks E-T+1 -> B -> E-T+1
-        # drops the T jet scores from the features and adds the mass
-        self.ae_in = DNN_block(cascade_dims(embed_dim-self.T+1, ae_dim, ae_depth), normalize_input=False)
-        self.ae_out = DNN_block(cascade_dims(ae_dim, embed_dim-self.T+1, ae_depth), normalize_input=False)
+        self.cand_blocks = nn.ModuleList([
+            QuantizedAttnBlock(block, bits = bit_config["attn"])
+            for block in original_encoder.cand_blocks
+        ])
 
-        self.do_gumbel = do_gumbel
-        self.mass_scale = mass_scale
+        self.cross_blocks = nn.ModuleList([
+            QuantizedAttnBlock(block, bits = bit_config["attn"])
+            for block in original_encoder.cross_blocks
+        ])
+
+        self.ae_in = QuantizedDNN_block(original_encoder.ae_in, bits = bit_config["ae_encoder"])
+        self.ae_out = QuantizedDNN_block(original_encoder.ae_out, bits = bit_config["ae_decoder"])
+
+        self.fq_candidate_bmm = make_fq(bit_config.get("candidate_bmm"))
+        self.fq_latent = make_fq(bit_config.get("ae_latent"))   
 
     def forward(self, x, w, mask, loss=None):
 
@@ -184,6 +185,10 @@ class Encoder(nn.Module):
             # candidate attention
             jet_choice  = self.get_jet_choice(x)
             c = torch.bmm(jet_choice.transpose(2,1), x) # (T,J)x (J,E) -> T,E
+
+            c = self.fq_candidate_bmm(c)
+
+
             c = self.cand_blocks[ib](Q=c, K=c, V=c, key_padding_mask=None, attn_mask=None) # T,E
 
             # cross attention, In -> Out : (J,E)x(E,T)x(T,E) -> J,E
