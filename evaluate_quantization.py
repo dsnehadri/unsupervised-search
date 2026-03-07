@@ -16,6 +16,10 @@ from tqdm import tqdm
 from model_blocks import x_to_p4
 from matplotlib import pyplot as plt
 
+# usage
+
+# python evaluate_quantization.py     -c /home/snehadri/repos/unsupervised-search/config_files/default_config.json     -w /home/snehadri/repos/unsupervised-search/experiments/paper/training_2026.03.01.16.47.09/finalWeights.ckpt     -i /home/snehadri/repos/unsupervised-search/inputs/gluino_rpv_6j.h5     --bkg /home/snehadri/repos/unsupervised-search/inputs/qcd_background.h5     -o quantization_results     -b 1000
+
 # multiprocessing
 import torch.multiprocessing as mp
 try:
