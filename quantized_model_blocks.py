@@ -1,29 +1,26 @@
 import torch
 import torch.nn as nn
+from torch.quantization import FakeQuantize, MovingAverageMinMaxObserver
 import numpy as np
+from model_blocks import pairwise, x_to_p4, ms_from_p4s, get_mse
 
 #%%%%%%% Helper Functions %%%%%%%%#
 
-def pairwise(x):
-    ''' input x = (eta, cos(phi), sin(phi)), output matrix xij = (eta_i - eta_j, cos(phi_i - phi_j), sin(phi_i - phi_j)) '''
-    eta, cphi, sphi = x.split((1, 1, 1), dim=-1)
-    eta_ij = cast(eta, eta, "subtract")
-    sin_ij = cast(sphi, cphi, "times") - cast(cphi, sphi, "times")
-    cos_ij = cast(cphi, cphi, "times") + cast(sphi, sphi, "times")
-    xij = torch.stack([eta_ij, cos_ij, sin_ij], -1)
-    return xij
+# creates a FakeQuantize module for a given bit-width
 
-def cast(a, b, op="add"):
-    ''' a and b are batched (NEvents, NJets, NObs) '''
-    a = a.repeat(1, 1, a.shape[1])
-    b = b.repeat(1, 1, b.shape[1]).transpose(2,1)
-    if op == "add":
-        return a + b
-    elif op == "subtract":
-        return a - b
-    elif op == "times":
-        return a*b
-    return a+b
+def make_fq(bits):
+    if bits is None:
+        return nn.identity()
+
+    qmin = -(2**(bits-1) -1)
+    qmax = 2**(bits-1) -1
+
+    return FakeQuantize(
+        observer=MovingAverageMinMaxObserver,
+        quant_min = qmin,
+        quant_max = qmax,
+        dtype=torch.qint8 if bits <= 8 else torch.qint32,
+    )
 
 #%%%%%%% Classes %%%%%%%%#
 
