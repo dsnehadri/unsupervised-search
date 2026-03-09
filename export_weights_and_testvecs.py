@@ -42,5 +42,13 @@ def fuse_bn_into_linear(linear, bn):
     bn.running_var.fill(1.0)
     bn.eps(0)
 
+def fuse_all_batchnorms(encoder):
+    """find every DNN_block with input_bn and fold it"""
+    for name, module in encoder.named_modules():
+        if isinstance(module, DNN_block) and module.input_bn is not None:
+            first_linear = module.net[0]
+            assert isinstance(first_linear, nn.Linear)
+            print(f"fusing BatchNorm: {name}.input_bn -> {name}.net[0]")
+            fuse_bn_into_linear(first_linear, module.input_bn)
 
 
