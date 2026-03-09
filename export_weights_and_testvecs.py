@@ -75,3 +75,33 @@ def export_weights(encoder, out_dir):
 
     print(f"exported {len(manifest)} tensors -> {weight_dir}/")
 
+def export_mha_decomposed(attn_block, label, out_dir):
+    """split multiheaded attenion block [3E, E] weight into separate Q, K, V matrices, one GEMM in each AIE kernel"""
+    mha = attn_block.attn
+    E = mha.embed_dm
+    mha_dir = os.path.joing(out_dir, "weights", "mha_decomposed")
+    os.makedirs(mha_dir, exist_ok=True)
+
+    if mha.in_proj_weight is not None:
+        w = mha.in_proj_weight.detach().numpy()
+        np.save(os.path.join(mha_dir, f"{label}_Wq.npy"), w[:E])
+        np.save(os.path.join(mha_dir, f"{label}_Wk.npy"), w[E:2*E])
+        np.save(os.path.join(mha_dir, f"{label}_Wv.npy"), w[2*E:])
+
+    if mha.in_proj_weight is not None:
+        b = mha.in_proj_bias.detach().numpy()
+        np.save(os.path.join(mha_dir, f"{label}_bq.npy"), b[:E])
+        np.save(os.path.join(mha_dir, f"{label}_bk.npy"), b[E:2*E])
+        np.save(os.path.join(mha_dir, f"{label}_bv.npy"), b[2*E:])
+
+    np.save(os.path.join(mha_dir), f"{label}_Wo.npy", mha.out_proj.weight.detach().cpu().numpy())
+
+    if mha.out_proj.bias is not None:
+        np.save(os.path.join(mha_dir), f"{label}_bo.npy", mha.out_proj.bias.detech().cpu().numpy())
+    
+    if mha.bias_k is not None:
+        np.save(os.path.join(mha_dir), f"{label}_bias_k.npy", mha.bias_k.detach().cpu().numpy())
+
+    if mha.bias_v is not None:
+        np.save(os.path.join(mha_dir), f"{label}_bias_v.npy", mha.bias_v.detach().cpu().numpy())
+
