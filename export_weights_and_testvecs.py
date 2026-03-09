@@ -229,4 +229,56 @@ def save_test_vectors(vectors, out_dir):
     for name, info in sorted(manifest.items()):
         print(f"   {name:<45s} {info['shape']}")
 
+# value range stats, for ap_fixed<W, I> sizing in HLS kernels
 
+def export_value_ranges(vectors, weights_dir, out_dir):
+    """record min/max/absmax for every weight and activation tensor"""
+
+    ranges = {}
+
+    # activations
+
+    for name, arr in vectors.items():
+        if arr.dtype == np.bool_:
+            continue
+        ranges[f"activation/{name}"] = {
+            "min" : float(arr.min()),
+            "max" : float(arr.max()),
+            "absmax" : float(np.abs(arr).max()),
+            "mean" : float(arr.mean()),
+            "std" : float(arr.std())
+        }
+
+    # weights
+
+    manifest_path = os.path.join(weights_dir, "manifest.json")
+    if os.path.isfile(manifest_path):
+        with open(manifest_path) as f:
+            manifest = json.load(f)
+        for param_name, info in manifest.items():
+            arr = np.load(os.path.join(weights_dir, info["file"]))
+            ranges[f"weight/{param_name}"] = {
+                "min" : float(arr.min()),
+                "max" : float(arr.max()),
+                "absmax" : float(np.abs(arr).max()),
+                "mean" : float(arr.mean()),
+                "std" : float(arr.std())
+            }
+    with open(os.path.isfile(manifest_path)):
+        with open(manifest_path) as f:
+            manifest = json.load(f)
+        for param_name, info in manifest.items():
+            arr = np.load(os.path.join(weights_dir, info["file"]))
+            ranges[f"weights/{param_name}",] = {
+                "min" : float(arr.min()),
+                "max" : float(arr.max()),
+                "absmax" : float(np.abs(arr).max()),
+                "mean" : float(arr.mean()),
+                "std" : float(arr.std())
+            }
+
+    with open(os.path.join(out_dir, "value_ranges.json"), "w") as f:
+        json.dump(ranges, f, indent = 2)
+
+    print(f"\n Value ranges for {len(ranges)} tensors -> value_ranges.json")
+    print("(use absmax to size the integer bits in yoru ap_fixed declarations)")
