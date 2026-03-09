@@ -105,3 +105,108 @@ def export_mha_decomposed(attn_block, label, out_dir):
     if mha.bias_v is not None:
         np.save(os.path.join(mha_dir), f"{label}_bias_v.npy", mha.bias_v.detach().cpu().numpy())
 
+def instrumented_forward(encoder, x_batch):
+    """run encoder, capture intermediate tensors between kernels"""
+
+    vecs = {}
+
+    def save(t, name):
+        vecs[name] = t.detach().cpu().numpy()
+
+    with torch.no_grad():
+        originalx = x_batch
+        save(originalx, "stage0_input_raw")
+
+        w = torch.stack(x_batch[:,:,1], x_batch[:,:,2], x_batch[:,:,3], -1)
+        mask = (x_batch[:,:,1] == 0).bool()
+        save(mask, "stage0_padding_mask")
+
+        # stage 1 encoding
+
+        x = encoder.embed(x_batch)
+        x = x.masked_fill(mask.unsqueeze(-1).repeat(1, 1, x.shape[-1]).bool(), 0)
+        save(x, "stage1_post_embedding")
+
+        # stage 2 pairwise Wij
+
+        wij_expanded = None
+        if encoder.doWij:
+            wij_raw = pairwise(w)
+            save(wij_raw, "stage2_pairwise_raw")
+            wij = encoder.mlp(wij_raw).squeeze(-1)
+            save(wij_raw, "stage2_post_mlp")
+            wij_expanded = wij.repeat(encoder.obj_blocks[0].attn.num_heads, 1, 1)
+
+        # stage 3 abc layers
+
+        for ib in range(len(encoder.obj_blocks)):
+            tag = f"stage3_layer{ib}"
+
+            # object self-attention
+            x = encoder.obj_blocks[ib](Q = x, K = x, V = x, key_padding_mask = mask.bool(),
+                                       attn_mask = wij_expanded if ib == 0 else None)
+            x = x.masked_fill(mask.unsqueeze(-1).repeat(1, 1, x.shape[-1]).bool(), 0)
+            save(x, f"{tag}_post_obj_selfattn")
+
+            # candidate building
+            jet_choice = encoder.get_jet_choice(x)
+            save(jet_choice, f"{tag}_jet_choice")
+            c = torch.bmm(jet_choice.transpose(2,1), x)
+            save(c, f"{tag}_candidates_embedded")
+
+            # candidate self attn
+            c = encoder.cand_blocks[ib](Q = c, K = c, V = c, key_padding_mask=None,
+                                        attn_mask = None)
+            save(c, f"{tag}_post_cand_selfattn")
+
+            # cross attention
+            x = encoder.cross_blocks[ib](Q = x, K = c, V = c, key_padding_mask = None,
+                                         attn_mask =None)
+            x = x.masked_fill(mask.unsqueeze(-1).repeat(1, 1, x.shape[-1]).bool(), 0)
+            save(x, f"{tag}_post_cross_attn")
+
+        #stage 4 final candidate building
+
+        jp4 = x_to_p4(originalx)
+        save(jp4, "stage4_jet_p4")
+
+        jet_choice = encoder.get_jet_choice(x)
+        save(jet_choice, "stage4_final_jet_choice")
+
+        candidates_p4 = torch.bmm(jet_choice.transpose(2,1), jp4)
+        save(candidates_p4, "stage4_candidates_p4")
+
+        cmass = ms_from_p4s(candidates_p4) / encoder.mass_scale
+        save(cmass, "stage4_candidate_mass_scale")
+
+        c_ae = torch.cat([c[:, :, encoder.T:], cmass[:,:,None]], 1)
+        save(c_ae, "stage4_ae_input_features")
+
+        # stage 5 autoencoder
+
+        c0, c1 = c_ae[:,0], c_ae[:,1]
+        save(c0, "stage_ae_in_cand0")
+        save(c1, "stage_ae_in_cand1")
+
+        c0_latent = encoder.ae_in(c0)
+        c1_latent = encoder.ae_in(c1)
+        save(c0_latent, "stage5_latent_cand0")
+        save(c1_latent, "stage5_latent_cand1")
+
+        c0_out = encoder.ae_out(c0_latent)
+        c1_out = encoder.ae_out(c1_latent)
+        save(c0_out, "stage5_ae_decoded_cand0")
+        save(c1_out, "stage5_ae_decoded_cand1")
+
+        # stage 6 loss / anomaly score
+
+        loss = get_mse(c0, c0_out) + get_mse(c1, c1_out)
+        xloss = get_mse(c0, c1_out) + get_mse(c1, c0_out)
+        save(loss, "stage6_mse_loss")
+        save(xloss, "stage6_mse_crossed_loss")
+
+        latent_dist = torch.sum((c0_latent - c1_latent)**2, dim=-1)
+        save(latent_dist, "stage6_latent_distance_l2sq")
+
+    return vecs
+
