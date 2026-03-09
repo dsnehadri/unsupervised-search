@@ -297,3 +297,70 @@ def options():
     parser.add_argument("--num_events", type=int, default=200, help="Number of events for test vectors")
 
     return parser.parse_args()
+
+def main():
+    args = options()
+    os.makedirs(args.outDir, exist_ok=True)
+
+    # load config
+    print(f"config: {args.config_file}")
+    with open(args.config_file, "r") as fp:
+        if args.config_file.endswith((".yaml", ".yml")):
+            model_config = yaml.load(fp, Loader=yaml.Loader)
+            if "encoder_config" in model_config:
+                model_config = {"model" : model_config}
+        else:
+            model_config = json.load(fp)
+
+    # load model
+
+    print("loading model...")
+    model = StepLightning(**model_config["model"])
+    model.eval()
+    encoder = model.Encoder
+    encoder.eval()
+
+    # step 1 fuse batchnorm
+    print("\n[1] fusing batchnorm into linear layers")
+    fuse_all_batchnorms(encoder)
+
+    # step 2 export fp32 weights
+    print("\n[2] exporting weights...")
+    export_weights(encoder, args.outDir)
+
+    # decompose mha into q/k/v
+    print("decomposing multiheaded attention -> q/k/v projections...")
+    for ib in range(len(encoder.obj_blocks)):
+        export_mha_decomposed(encoder.obj_blocks[ib], f"obj_blocks_{ib}", args.outDir)
+        export_mha_decomposed(encoder.cand_blocks[ib], f"cand_blocks_{ib}", args.outDir)
+        export_mha_decomposed(encoder.cross_blocks[ib], f"cross_blocks_{ib}", args.outDir)
+
+    # step 3 load data and generate test vectors
+
+    print(f"\n [3] loading {args.num_events} events from {args.inFile}...")
+    X = loadDataFromH5(args.inFile)
+    X = X[:args.num_events]
+    print(f" Shape: {X.shape}")
+
+    print("\n[4] running instrumented forward pass...")
+    vectors = instrumented_forward(encoder, X)
+
+    print("\n [5] Saving test vectors...")
+    save_test_vectors(vectors, args.outDir)
+
+    # step 4 value ranges for ap_fixed_sizing
+    print("\n [6] computing value ranges for hls fixed-point sizing...")
+    export_value_ranges(vectors, os.path.join(args.outDir, "weights"), args.outDir)
+
+    # done
+
+    print(f"\n{'='*60}")
+    print(f"Phase 3 export complete -> {args.outDir}/")
+    print(f"weights/                -- FP32 .npy per parameter")
+    print(f"weights/mha_decomposed/ -- Q/K/V projection matrices")
+    print(f"test vectors            -- per-stage boundary tensors")
+    print(f"value_ranges.json       -- min/max/absmax for ap_fixed sizing")
+    print(f"{'='*60}")
+
+if __name__ == "__main__":
+    main()
