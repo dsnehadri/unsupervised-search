@@ -52,3 +52,26 @@ def fuse_all_batchnorms(encoder):
             fuse_bn_into_linear(first_linear, module.input_bn)
 
 
+def export_weights(encoder, out_dir):
+    """save every parameter and buffer as a named .npy file"""
+    weight_dir = os.path.join(out_dir, "weights")
+    os.makedirs(weight_dir, exist_ok=True)
+
+    manifest = {}
+    for name, param in encoder.named_parameters():
+        fname = name.replace(".", "_") + ".npy"
+        arr = param.detach().cpu().numpy()
+        np.save(os.path.join(weight_dir, fname), arr)
+        manifest[name] = {"file" : fname, "shape" : list(arr.shape), "dtype" : str(arr.dtype)}
+
+    for name, buf in encoder.named_buffers():
+        fname = name.replace(".","_") + ".npy"
+        arr = buf.detach().cpu().numpy()
+        np.save(os.path.join(weight_dir, fname), arr)
+        manifest[name] = {"file": fname, "shape" : list(buf.shape), "dtype" : str(buf.dtype), "is_buffer" : True}
+
+    with open(os.path.join(weight_dir, "manifest.json"), "w") as f:
+        json.dump(manifest, f, indent = 2)
+
+    print(f"exported {len(manifest)} tensors -> {weight_dir}/")
+
