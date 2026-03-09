@@ -210,3 +210,23 @@ def instrumented_forward(encoder, x_batch):
 
     return vecs
 
+def save_test_vectors(vectors, out_dir):
+    tv_dir = os.path.join(out_dir, "test_vectors")
+    os.makedirs(tv_dir, exist_ok=True)
+
+    manifest = {}
+    for name, arr in sorted(vectors.items()):
+        fname = f"{name}.npy"
+        np.save(os.path.join(tv_dir, fname), arr)
+        manifest[name] = {"file" : fname, "shape" : list(arr.shape), "dtype" : str(arr.dtype)}
+
+    with open(os.path.join(tv_dir, "manifest.json"), "w") as f:
+        json.dump(manifest, f, indent = 2)
+
+    print(f"\n test vector summary: ({len(manifest)} files -> {tv_dir}/)")
+    print(f" {'Name':<45s} {'Shape'}")
+    print("  " + "-" * 65)
+    for name, info in sorted(manifest.items()):
+        print(f"   {name:<45s} {info['shape']}")
+
+
