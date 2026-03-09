@@ -282,3 +282,18 @@ def export_value_ranges(vectors, weights_dir, out_dir):
 
     print(f"\n Value ranges for {len(ranges)} tensors -> value_ranges.json")
     print("(use absmax to size the integer bits in yoru ap_fixed declarations)")
+
+
+def options():
+    parser = argparse.ArgumentParser(
+        description= "phase 3: export weights & test vectors for vck190",
+        formatter_class=argparse.ArgumentDefaultsHelpFormatter,
+    )
+
+    parser.add_argument("-w", "--weights", required=True, help="path to trained checkpoint (.ckpt)")
+    parser.add_argument("-c", "--config_file", required = True, help="Model config (JSON or YAML)")
+    parser.add_argument("-i", "--inFile", required=True, help="Input .h5 data file for test vectors")
+    parser.add_argument("-o", "--outDir", default="./phase3_export", help="Output directory")
+    parser.add_argument("--num_events", type=int, default=200, help="Number of events for test vectors")
+
+    return parser.parse_args()
