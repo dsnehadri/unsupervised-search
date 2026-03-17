@@ -1,9 +1,16 @@
 #!/usr/bin/env python
 # plot_mass.py
+
+# usage: 
+
 import numpy as np
 import h5py
 import matplotlib.pyplot as plt
 import argparse
+
+# usage 
+# python3 plot_mass.py -s /home/snehadri/repos/unsupervised-search/evaluate/replication_weights/gluino_rpv_6j_transformer_classifier.h5 -b /home/snehadri/repos/unsupervised-search/evaluate/replication_weights/qcd_background_transformer_classifier.h5 -o mass_plot_replication_weights.png
+# python3 plot_mass.py -s /home/snehadri/repos/unsupervised-search/evaluate/paper_weights/gluino_rpv_6j_transformer_classifier.h5 -b /home/snehadri/repos/unsupervised-search/evaluate/paper_weights/qcd_background_transformer_classifier.h5 -o mass_plot_paper_weights.png
 
 parser = argparse.ArgumentParser()
 parser.add_argument("-s", "--signal", required=True, help="Signal h5 file")
