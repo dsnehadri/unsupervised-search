@@ -22,6 +22,8 @@ import json
 from batcher import loadDataFromH5
 from model import StepLightning
 
+# usage: python3 train.py -i /home/snehadri/repos/unsupervised-search/inputs/qcd_background.h5 -o experiments/replication/ -s 1000 -c /home/snehadri/repos/unsupervised-search/config_files/replication_config.json -d gpu
+
 if __name__ == "__main__":
 
     # user options
