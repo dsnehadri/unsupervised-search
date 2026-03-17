@@ -1,0 +1,268 @@
+{
+  "stage0_input_raw": {
+    "file": "stage0_input_raw.npy",
+    "shape": [
+      1,
+      12,
+      5
+    ],
+    "dtype": "float32"
+  },
+  "stage0_padding_mask": {
+    "file": "stage0_padding_mask.npy",
+    "shape": [
+      1,
+      12
+    ],
+    "dtype": "bool"
+  },
+  "stage1_post_embedding": {
+    "file": "stage1_post_embedding.npy",
+    "shape": [
+      1,
+      12,
+      16
+    ],
+    "dtype": "float32"
+  },
+  "stage2_pairwise_raw": {
+    "file": "stage2_pairwise_raw.npy",
+    "shape": [
+      1,
+      12,
+      12,
+      3
+    ],
+    "dtype": "float32"
+  },
+  "stage2_wij_post_mlp": {
+    "file": "stage2_wij_post_mlp.npy",
+    "shape": [
+      1,
+      12,
+      12
+    ],
+    "dtype": "float32"
+  },
+  "stage3_layer0_candidates_embedded": {
+    "file": "stage3_layer0_candidates_embedded.npy",
+    "shape": [
+      1,
+      3,
+      16
+    ],
+    "dtype": "float32"
+  },
+  "stage3_layer0_jet_choice": {
+    "file": "stage3_layer0_jet_choice.npy",
+    "shape": [
+      1,
+      12,
+      3
+    ],
+    "dtype": "float32"
+  },
+  "stage3_layer0_post_attn_pre_ffn": {
+    "file": "stage3_layer0_post_attn_pre_ffn.npy",
+    "shape": [
+      1,
+      12,
+      16
+    ],
+    "dtype": "float32"
+  },
+  "stage3_layer0_post_cand_selfattn": {
+    "file": "stage3_layer0_post_cand_selfattn.npy",
+    "shape": [
+      1,
+      3,
+      16
+    ],
+    "dtype": "float32"
+  },
+  "stage3_layer0_post_cross_attn": {
+    "file": "stage3_layer0_post_cross_attn.npy",
+    "shape": [
+      1,
+      12,
+      16
+    ],
+    "dtype": "float32"
+  },
+  "stage3_layer0_post_obj_selfattn": {
+    "file": "stage3_layer0_post_obj_selfattn.npy",
+    "shape": [
+      1,
+      12,
+      16
+    ],
+    "dtype": "float32"
+  },
+  "stage3_layer1_candidates_embedded": {
+    "file": "stage3_layer1_candidates_embedded.npy",
+    "shape": [
+      1,
+      3,
+      16
+    ],
+    "dtype": "float32"
+  },
+  "stage3_layer1_jet_choice": {
+    "file": "stage3_layer1_jet_choice.npy",
+    "shape": [
+      1,
+      12,
+      3
+    ],
+    "dtype": "float32"
+  },
+  "stage3_layer1_post_attn_pre_ffn": {
+    "file": "stage3_layer1_post_attn_pre_ffn.npy",
+    "shape": [
+      1,
+      12,
+      16
+    ],
+    "dtype": "float32"
+  },
+  "stage3_layer1_post_cand_selfattn": {
+    "file": "stage3_layer1_post_cand_selfattn.npy",
+    "shape": [
+      1,
+      3,
+      16
+    ],
+    "dtype": "float32"
+  },
+  "stage3_layer1_post_cross_attn": {
+    "file": "stage3_layer1_post_cross_attn.npy",
+    "shape": [
+      1,
+      12,
+      16
+    ],
+    "dtype": "float32"
+  },
+  "stage3_layer1_post_obj_selfattn": {
+    "file": "stage3_layer1_post_obj_selfattn.npy",
+    "shape": [
+      1,
+      12,
+      16
+    ],
+    "dtype": "float32"
+  },
+  "stage4_ae_input_features": {
+    "file": "stage4_ae_input_features.npy",
+    "shape": [
+      1,
+      3,
+      14
+    ],
+    "dtype": "float32"
+  },
+  "stage4_candidate_mass_scale": {
+    "file": "stage4_candidate_mass_scale.npy",
+    "shape": [
+      1,
+      3
+    ],
+    "dtype": "float32"
+  },
+  "stage4_candidates_p4": {
+    "file": "stage4_candidates_p4.npy",
+    "shape": [
+      1,
+      3,
+      4
+    ],
+    "dtype": "float32"
+  },
+  "stage4_final_jet_choice": {
+    "file": "stage4_final_jet_choice.npy",
+    "shape": [
+      1,
+      12,
+      3
+    ],
+    "dtype": "float32"
+  },
+  "stage4_jet_p4": {
+    "file": "stage4_jet_p4.npy",
+    "shape": [
+      1,
+      12,
+      4
+    ],
+    "dtype": "float32"
+  },
+  "stage5_ae__in_cand0": {
+    "file": "stage5_ae__in_cand0.npy",
+    "shape": [
+      1,
+      14
+    ],
+    "dtype": "float32"
+  },
+  "stage5_ae_decoded_cand0": {
+    "file": "stage5_ae_decoded_cand0.npy",
+    "shape": [
+      1,
+      14
+    ],
+    "dtype": "float32"
+  },
+  "stage5_ae_decoded_cand1": {
+    "file": "stage5_ae_decoded_cand1.npy",
+    "shape": [
+      1,
+      14
+    ],
+    "dtype": "float32"
+  },
+  "stage5_ae_in_cand1": {
+    "file": "stage5_ae_in_cand1.npy",
+    "shape": [
+      1,
+      14
+    ],
+    "dtype": "float32"
+  },
+  "stage5_latent_cand0": {
+    "file": "stage5_latent_cand0.npy",
+    "shape": [
+      1,
+      2
+    ],
+    "dtype": "float32"
+  },
+  "stage5_latent_cand1": {
+    "file": "stage5_latent_cand1.npy",
+    "shape": [
+      1,
+      2
+    ],
+    "dtype": "float32"
+  },
+  "stage6_latent_distance_l2sq": {
+    "file": "stage6_latent_distance_l2sq.npy",
+    "shape": [
+      1
+    ],
+    "dtype": "float32"
+  },
+  "stage6_mse_crossed_loss": {
+    "file": "stage6_mse_crossed_loss.npy",
+    "shape": [
+      1
+    ],
+    "dtype": "float32"
+  },
+  "stage6_mse_loss": {
+    "file": "stage6_mse_loss.npy",
+    "shape": [
+      1
+    ],
+    "dtype": "float32"
+  }
+}

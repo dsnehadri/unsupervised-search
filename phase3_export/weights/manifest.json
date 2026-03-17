@@ -1,0 +1,1424 @@
+{
+  "embed.input_bn.weight": {
+    "file": "embed_input_bn_weight.npy",
+    "shape": [
+      5
+    ],
+    "dtype": "float32"
+  },
+  "embed.input_bn.bias": {
+    "file": "embed_input_bn_bias.npy",
+    "shape": [
+      5
+    ],
+    "dtype": "float32"
+  },
+  "embed.net.0.weight": {
+    "file": "embed_net_0_weight.npy",
+    "shape": [
+      16,
+      5
+    ],
+    "dtype": "float32"
+  },
+  "embed.net.0.bias": {
+    "file": "embed_net_0_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "embed.net.1.weight": {
+    "file": "embed_net_1_weight.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "embed.net.1.bias": {
+    "file": "embed_net_1_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "embed.net.3.weight": {
+    "file": "embed_net_3_weight.npy",
+    "shape": [
+      16,
+      16
+    ],
+    "dtype": "float32"
+  },
+  "embed.net.3.bias": {
+    "file": "embed_net_3_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "embed.net.4.weight": {
+    "file": "embed_net_4_weight.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "embed.net.4.bias": {
+    "file": "embed_net_4_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "embed.net.6.weight": {
+    "file": "embed_net_6_weight.npy",
+    "shape": [
+      16,
+      16
+    ],
+    "dtype": "float32"
+  },
+  "embed.net.6.bias": {
+    "file": "embed_net_6_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "embed.net.7.weight": {
+    "file": "embed_net_7_weight.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "embed.net.7.bias": {
+    "file": "embed_net_7_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "embed.net.9.weight": {
+    "file": "embed_net_9_weight.npy",
+    "shape": [
+      16,
+      16
+    ],
+    "dtype": "float32"
+  },
+  "embed.net.9.bias": {
+    "file": "embed_net_9_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "mlp.net.0.weight": {
+    "file": "mlp_net_0_weight.npy",
+    "shape": [
+      16,
+      3
+    ],
+    "dtype": "float32"
+  },
+  "mlp.net.0.bias": {
+    "file": "mlp_net_0_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "mlp.net.1.weight": {
+    "file": "mlp_net_1_weight.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "mlp.net.1.bias": {
+    "file": "mlp_net_1_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "mlp.net.3.weight": {
+    "file": "mlp_net_3_weight.npy",
+    "shape": [
+      16,
+      16
+    ],
+    "dtype": "float32"
+  },
+  "mlp.net.3.bias": {
+    "file": "mlp_net_3_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "mlp.net.4.weight": {
+    "file": "mlp_net_4_weight.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "mlp.net.4.bias": {
+    "file": "mlp_net_4_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "mlp.net.6.weight": {
+    "file": "mlp_net_6_weight.npy",
+    "shape": [
+      16,
+      16
+    ],
+    "dtype": "float32"
+  },
+  "mlp.net.6.bias": {
+    "file": "mlp_net_6_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "mlp.net.7.weight": {
+    "file": "mlp_net_7_weight.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "mlp.net.7.bias": {
+    "file": "mlp_net_7_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "mlp.net.9.weight": {
+    "file": "mlp_net_9_weight.npy",
+    "shape": [
+      1,
+      16
+    ],
+    "dtype": "float32"
+  },
+  "mlp.net.9.bias": {
+    "file": "mlp_net_9_bias.npy",
+    "shape": [
+      1
+    ],
+    "dtype": "float32"
+  },
+  "obj_blocks.0.attn.in_proj_weight": {
+    "file": "obj_blocks_0_attn_in_proj_weight.npy",
+    "shape": [
+      48,
+      16
+    ],
+    "dtype": "float32"
+  },
+  "obj_blocks.0.attn.in_proj_bias": {
+    "file": "obj_blocks_0_attn_in_proj_bias.npy",
+    "shape": [
+      48
+    ],
+    "dtype": "float32"
+  },
+  "obj_blocks.0.attn.bias_k": {
+    "file": "obj_blocks_0_attn_bias_k.npy",
+    "shape": [
+      1,
+      1,
+      16
+    ],
+    "dtype": "float32"
+  },
+  "obj_blocks.0.attn.bias_v": {
+    "file": "obj_blocks_0_attn_bias_v.npy",
+    "shape": [
+      1,
+      1,
+      16
+    ],
+    "dtype": "float32"
+  },
+  "obj_blocks.0.attn.out_proj.weight": {
+    "file": "obj_blocks_0_attn_out_proj_weight.npy",
+    "shape": [
+      16,
+      16
+    ],
+    "dtype": "float32"
+  },
+  "obj_blocks.0.attn.out_proj.bias": {
+    "file": "obj_blocks_0_attn_out_proj_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "obj_blocks.0.post_attn_norm.weight": {
+    "file": "obj_blocks_0_post_attn_norm_weight.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "obj_blocks.0.post_attn_norm.bias": {
+    "file": "obj_blocks_0_post_attn_norm_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "obj_blocks.0.ffwd.0.weight": {
+    "file": "obj_blocks_0_ffwd_0_weight.npy",
+    "shape": [
+      16,
+      16
+    ],
+    "dtype": "float32"
+  },
+  "obj_blocks.0.ffwd.0.bias": {
+    "file": "obj_blocks_0_ffwd_0_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "obj_blocks.0.ffwd.1.weight": {
+    "file": "obj_blocks_0_ffwd_1_weight.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "obj_blocks.0.ffwd.1.bias": {
+    "file": "obj_blocks_0_ffwd_1_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "obj_blocks.0.ffwd.3.weight": {
+    "file": "obj_blocks_0_ffwd_3_weight.npy",
+    "shape": [
+      16,
+      16
+    ],
+    "dtype": "float32"
+  },
+  "obj_blocks.0.ffwd.3.bias": {
+    "file": "obj_blocks_0_ffwd_3_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "obj_blocks.0.ffwd.4.weight": {
+    "file": "obj_blocks_0_ffwd_4_weight.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "obj_blocks.0.ffwd.4.bias": {
+    "file": "obj_blocks_0_ffwd_4_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "obj_blocks.0.ffwd.6.weight": {
+    "file": "obj_blocks_0_ffwd_6_weight.npy",
+    "shape": [
+      16,
+      16
+    ],
+    "dtype": "float32"
+  },
+  "obj_blocks.0.ffwd.6.bias": {
+    "file": "obj_blocks_0_ffwd_6_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "obj_blocks.0.ffwd.7.weight": {
+    "file": "obj_blocks_0_ffwd_7_weight.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "obj_blocks.0.ffwd.7.bias": {
+    "file": "obj_blocks_0_ffwd_7_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "obj_blocks.0.post_ffwd_norm.weight": {
+    "file": "obj_blocks_0_post_ffwd_norm_weight.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "obj_blocks.0.post_ffwd_norm.bias": {
+    "file": "obj_blocks_0_post_ffwd_norm_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "obj_blocks.1.attn.in_proj_weight": {
+    "file": "obj_blocks_1_attn_in_proj_weight.npy",
+    "shape": [
+      48,
+      16
+    ],
+    "dtype": "float32"
+  },
+  "obj_blocks.1.attn.in_proj_bias": {
+    "file": "obj_blocks_1_attn_in_proj_bias.npy",
+    "shape": [
+      48
+    ],
+    "dtype": "float32"
+  },
+  "obj_blocks.1.attn.bias_k": {
+    "file": "obj_blocks_1_attn_bias_k.npy",
+    "shape": [
+      1,
+      1,
+      16
+    ],
+    "dtype": "float32"
+  },
+  "obj_blocks.1.attn.bias_v": {
+    "file": "obj_blocks_1_attn_bias_v.npy",
+    "shape": [
+      1,
+      1,
+      16
+    ],
+    "dtype": "float32"
+  },
+  "obj_blocks.1.attn.out_proj.weight": {
+    "file": "obj_blocks_1_attn_out_proj_weight.npy",
+    "shape": [
+      16,
+      16
+    ],
+    "dtype": "float32"
+  },
+  "obj_blocks.1.attn.out_proj.bias": {
+    "file": "obj_blocks_1_attn_out_proj_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "obj_blocks.1.post_attn_norm.weight": {
+    "file": "obj_blocks_1_post_attn_norm_weight.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "obj_blocks.1.post_attn_norm.bias": {
+    "file": "obj_blocks_1_post_attn_norm_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "obj_blocks.1.ffwd.0.weight": {
+    "file": "obj_blocks_1_ffwd_0_weight.npy",
+    "shape": [
+      16,
+      16
+    ],
+    "dtype": "float32"
+  },
+  "obj_blocks.1.ffwd.0.bias": {
+    "file": "obj_blocks_1_ffwd_0_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "obj_blocks.1.ffwd.1.weight": {
+    "file": "obj_blocks_1_ffwd_1_weight.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "obj_blocks.1.ffwd.1.bias": {
+    "file": "obj_blocks_1_ffwd_1_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "obj_blocks.1.ffwd.3.weight": {
+    "file": "obj_blocks_1_ffwd_3_weight.npy",
+    "shape": [
+      16,
+      16
+    ],
+    "dtype": "float32"
+  },
+  "obj_blocks.1.ffwd.3.bias": {
+    "file": "obj_blocks_1_ffwd_3_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "obj_blocks.1.ffwd.4.weight": {
+    "file": "obj_blocks_1_ffwd_4_weight.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "obj_blocks.1.ffwd.4.bias": {
+    "file": "obj_blocks_1_ffwd_4_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "obj_blocks.1.ffwd.6.weight": {
+    "file": "obj_blocks_1_ffwd_6_weight.npy",
+    "shape": [
+      16,
+      16
+    ],
+    "dtype": "float32"
+  },
+  "obj_blocks.1.ffwd.6.bias": {
+    "file": "obj_blocks_1_ffwd_6_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "obj_blocks.1.ffwd.7.weight": {
+    "file": "obj_blocks_1_ffwd_7_weight.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "obj_blocks.1.ffwd.7.bias": {
+    "file": "obj_blocks_1_ffwd_7_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "obj_blocks.1.post_ffwd_norm.weight": {
+    "file": "obj_blocks_1_post_ffwd_norm_weight.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "obj_blocks.1.post_ffwd_norm.bias": {
+    "file": "obj_blocks_1_post_ffwd_norm_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cand_blocks.0.attn.in_proj_weight": {
+    "file": "cand_blocks_0_attn_in_proj_weight.npy",
+    "shape": [
+      48,
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cand_blocks.0.attn.in_proj_bias": {
+    "file": "cand_blocks_0_attn_in_proj_bias.npy",
+    "shape": [
+      48
+    ],
+    "dtype": "float32"
+  },
+  "cand_blocks.0.attn.bias_k": {
+    "file": "cand_blocks_0_attn_bias_k.npy",
+    "shape": [
+      1,
+      1,
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cand_blocks.0.attn.bias_v": {
+    "file": "cand_blocks_0_attn_bias_v.npy",
+    "shape": [
+      1,
+      1,
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cand_blocks.0.attn.out_proj.weight": {
+    "file": "cand_blocks_0_attn_out_proj_weight.npy",
+    "shape": [
+      16,
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cand_blocks.0.attn.out_proj.bias": {
+    "file": "cand_blocks_0_attn_out_proj_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cand_blocks.0.post_attn_norm.weight": {
+    "file": "cand_blocks_0_post_attn_norm_weight.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cand_blocks.0.post_attn_norm.bias": {
+    "file": "cand_blocks_0_post_attn_norm_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cand_blocks.0.ffwd.0.weight": {
+    "file": "cand_blocks_0_ffwd_0_weight.npy",
+    "shape": [
+      16,
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cand_blocks.0.ffwd.0.bias": {
+    "file": "cand_blocks_0_ffwd_0_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cand_blocks.0.ffwd.1.weight": {
+    "file": "cand_blocks_0_ffwd_1_weight.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cand_blocks.0.ffwd.1.bias": {
+    "file": "cand_blocks_0_ffwd_1_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cand_blocks.0.ffwd.3.weight": {
+    "file": "cand_blocks_0_ffwd_3_weight.npy",
+    "shape": [
+      16,
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cand_blocks.0.ffwd.3.bias": {
+    "file": "cand_blocks_0_ffwd_3_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cand_blocks.0.ffwd.4.weight": {
+    "file": "cand_blocks_0_ffwd_4_weight.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cand_blocks.0.ffwd.4.bias": {
+    "file": "cand_blocks_0_ffwd_4_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cand_blocks.0.ffwd.6.weight": {
+    "file": "cand_blocks_0_ffwd_6_weight.npy",
+    "shape": [
+      16,
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cand_blocks.0.ffwd.6.bias": {
+    "file": "cand_blocks_0_ffwd_6_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cand_blocks.0.ffwd.7.weight": {
+    "file": "cand_blocks_0_ffwd_7_weight.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cand_blocks.0.ffwd.7.bias": {
+    "file": "cand_blocks_0_ffwd_7_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cand_blocks.0.post_ffwd_norm.weight": {
+    "file": "cand_blocks_0_post_ffwd_norm_weight.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cand_blocks.0.post_ffwd_norm.bias": {
+    "file": "cand_blocks_0_post_ffwd_norm_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cand_blocks.1.attn.in_proj_weight": {
+    "file": "cand_blocks_1_attn_in_proj_weight.npy",
+    "shape": [
+      48,
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cand_blocks.1.attn.in_proj_bias": {
+    "file": "cand_blocks_1_attn_in_proj_bias.npy",
+    "shape": [
+      48
+    ],
+    "dtype": "float32"
+  },
+  "cand_blocks.1.attn.bias_k": {
+    "file": "cand_blocks_1_attn_bias_k.npy",
+    "shape": [
+      1,
+      1,
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cand_blocks.1.attn.bias_v": {
+    "file": "cand_blocks_1_attn_bias_v.npy",
+    "shape": [
+      1,
+      1,
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cand_blocks.1.attn.out_proj.weight": {
+    "file": "cand_blocks_1_attn_out_proj_weight.npy",
+    "shape": [
+      16,
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cand_blocks.1.attn.out_proj.bias": {
+    "file": "cand_blocks_1_attn_out_proj_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cand_blocks.1.post_attn_norm.weight": {
+    "file": "cand_blocks_1_post_attn_norm_weight.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cand_blocks.1.post_attn_norm.bias": {
+    "file": "cand_blocks_1_post_attn_norm_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cand_blocks.1.ffwd.0.weight": {
+    "file": "cand_blocks_1_ffwd_0_weight.npy",
+    "shape": [
+      16,
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cand_blocks.1.ffwd.0.bias": {
+    "file": "cand_blocks_1_ffwd_0_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cand_blocks.1.ffwd.1.weight": {
+    "file": "cand_blocks_1_ffwd_1_weight.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cand_blocks.1.ffwd.1.bias": {
+    "file": "cand_blocks_1_ffwd_1_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cand_blocks.1.ffwd.3.weight": {
+    "file": "cand_blocks_1_ffwd_3_weight.npy",
+    "shape": [
+      16,
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cand_blocks.1.ffwd.3.bias": {
+    "file": "cand_blocks_1_ffwd_3_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cand_blocks.1.ffwd.4.weight": {
+    "file": "cand_blocks_1_ffwd_4_weight.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cand_blocks.1.ffwd.4.bias": {
+    "file": "cand_blocks_1_ffwd_4_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cand_blocks.1.ffwd.6.weight": {
+    "file": "cand_blocks_1_ffwd_6_weight.npy",
+    "shape": [
+      16,
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cand_blocks.1.ffwd.6.bias": {
+    "file": "cand_blocks_1_ffwd_6_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cand_blocks.1.ffwd.7.weight": {
+    "file": "cand_blocks_1_ffwd_7_weight.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cand_blocks.1.ffwd.7.bias": {
+    "file": "cand_blocks_1_ffwd_7_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cand_blocks.1.post_ffwd_norm.weight": {
+    "file": "cand_blocks_1_post_ffwd_norm_weight.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cand_blocks.1.post_ffwd_norm.bias": {
+    "file": "cand_blocks_1_post_ffwd_norm_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cross_blocks.0.attn.in_proj_weight": {
+    "file": "cross_blocks_0_attn_in_proj_weight.npy",
+    "shape": [
+      48,
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cross_blocks.0.attn.in_proj_bias": {
+    "file": "cross_blocks_0_attn_in_proj_bias.npy",
+    "shape": [
+      48
+    ],
+    "dtype": "float32"
+  },
+  "cross_blocks.0.attn.bias_k": {
+    "file": "cross_blocks_0_attn_bias_k.npy",
+    "shape": [
+      1,
+      1,
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cross_blocks.0.attn.bias_v": {
+    "file": "cross_blocks_0_attn_bias_v.npy",
+    "shape": [
+      1,
+      1,
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cross_blocks.0.attn.out_proj.weight": {
+    "file": "cross_blocks_0_attn_out_proj_weight.npy",
+    "shape": [
+      16,
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cross_blocks.0.attn.out_proj.bias": {
+    "file": "cross_blocks_0_attn_out_proj_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cross_blocks.0.post_attn_norm.weight": {
+    "file": "cross_blocks_0_post_attn_norm_weight.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cross_blocks.0.post_attn_norm.bias": {
+    "file": "cross_blocks_0_post_attn_norm_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cross_blocks.0.ffwd.0.weight": {
+    "file": "cross_blocks_0_ffwd_0_weight.npy",
+    "shape": [
+      16,
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cross_blocks.0.ffwd.0.bias": {
+    "file": "cross_blocks_0_ffwd_0_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cross_blocks.0.ffwd.1.weight": {
+    "file": "cross_blocks_0_ffwd_1_weight.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cross_blocks.0.ffwd.1.bias": {
+    "file": "cross_blocks_0_ffwd_1_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cross_blocks.0.ffwd.3.weight": {
+    "file": "cross_blocks_0_ffwd_3_weight.npy",
+    "shape": [
+      16,
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cross_blocks.0.ffwd.3.bias": {
+    "file": "cross_blocks_0_ffwd_3_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cross_blocks.0.ffwd.4.weight": {
+    "file": "cross_blocks_0_ffwd_4_weight.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cross_blocks.0.ffwd.4.bias": {
+    "file": "cross_blocks_0_ffwd_4_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cross_blocks.0.ffwd.6.weight": {
+    "file": "cross_blocks_0_ffwd_6_weight.npy",
+    "shape": [
+      16,
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cross_blocks.0.ffwd.6.bias": {
+    "file": "cross_blocks_0_ffwd_6_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cross_blocks.0.ffwd.7.weight": {
+    "file": "cross_blocks_0_ffwd_7_weight.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cross_blocks.0.ffwd.7.bias": {
+    "file": "cross_blocks_0_ffwd_7_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cross_blocks.0.post_ffwd_norm.weight": {
+    "file": "cross_blocks_0_post_ffwd_norm_weight.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cross_blocks.0.post_ffwd_norm.bias": {
+    "file": "cross_blocks_0_post_ffwd_norm_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cross_blocks.1.attn.in_proj_weight": {
+    "file": "cross_blocks_1_attn_in_proj_weight.npy",
+    "shape": [
+      48,
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cross_blocks.1.attn.in_proj_bias": {
+    "file": "cross_blocks_1_attn_in_proj_bias.npy",
+    "shape": [
+      48
+    ],
+    "dtype": "float32"
+  },
+  "cross_blocks.1.attn.bias_k": {
+    "file": "cross_blocks_1_attn_bias_k.npy",
+    "shape": [
+      1,
+      1,
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cross_blocks.1.attn.bias_v": {
+    "file": "cross_blocks_1_attn_bias_v.npy",
+    "shape": [
+      1,
+      1,
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cross_blocks.1.attn.out_proj.weight": {
+    "file": "cross_blocks_1_attn_out_proj_weight.npy",
+    "shape": [
+      16,
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cross_blocks.1.attn.out_proj.bias": {
+    "file": "cross_blocks_1_attn_out_proj_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cross_blocks.1.post_attn_norm.weight": {
+    "file": "cross_blocks_1_post_attn_norm_weight.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cross_blocks.1.post_attn_norm.bias": {
+    "file": "cross_blocks_1_post_attn_norm_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cross_blocks.1.ffwd.0.weight": {
+    "file": "cross_blocks_1_ffwd_0_weight.npy",
+    "shape": [
+      16,
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cross_blocks.1.ffwd.0.bias": {
+    "file": "cross_blocks_1_ffwd_0_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cross_blocks.1.ffwd.1.weight": {
+    "file": "cross_blocks_1_ffwd_1_weight.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cross_blocks.1.ffwd.1.bias": {
+    "file": "cross_blocks_1_ffwd_1_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cross_blocks.1.ffwd.3.weight": {
+    "file": "cross_blocks_1_ffwd_3_weight.npy",
+    "shape": [
+      16,
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cross_blocks.1.ffwd.3.bias": {
+    "file": "cross_blocks_1_ffwd_3_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cross_blocks.1.ffwd.4.weight": {
+    "file": "cross_blocks_1_ffwd_4_weight.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cross_blocks.1.ffwd.4.bias": {
+    "file": "cross_blocks_1_ffwd_4_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cross_blocks.1.ffwd.6.weight": {
+    "file": "cross_blocks_1_ffwd_6_weight.npy",
+    "shape": [
+      16,
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cross_blocks.1.ffwd.6.bias": {
+    "file": "cross_blocks_1_ffwd_6_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cross_blocks.1.ffwd.7.weight": {
+    "file": "cross_blocks_1_ffwd_7_weight.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cross_blocks.1.ffwd.7.bias": {
+    "file": "cross_blocks_1_ffwd_7_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cross_blocks.1.post_ffwd_norm.weight": {
+    "file": "cross_blocks_1_post_ffwd_norm_weight.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "cross_blocks.1.post_ffwd_norm.bias": {
+    "file": "cross_blocks_1_post_ffwd_norm_bias.npy",
+    "shape": [
+      16
+    ],
+    "dtype": "float32"
+  },
+  "ae_in.net.0.weight": {
+    "file": "ae_in_net_0_weight.npy",
+    "shape": [
+      11,
+      14
+    ],
+    "dtype": "float32"
+  },
+  "ae_in.net.0.bias": {
+    "file": "ae_in_net_0_bias.npy",
+    "shape": [
+      11
+    ],
+    "dtype": "float32"
+  },
+  "ae_in.net.1.weight": {
+    "file": "ae_in_net_1_weight.npy",
+    "shape": [
+      11
+    ],
+    "dtype": "float32"
+  },
+  "ae_in.net.1.bias": {
+    "file": "ae_in_net_1_bias.npy",
+    "shape": [
+      11
+    ],
+    "dtype": "float32"
+  },
+  "ae_in.net.3.weight": {
+    "file": "ae_in_net_3_weight.npy",
+    "shape": [
+      8,
+      11
+    ],
+    "dtype": "float32"
+  },
+  "ae_in.net.3.bias": {
+    "file": "ae_in_net_3_bias.npy",
+    "shape": [
+      8
+    ],
+    "dtype": "float32"
+  },
+  "ae_in.net.4.weight": {
+    "file": "ae_in_net_4_weight.npy",
+    "shape": [
+      8
+    ],
+    "dtype": "float32"
+  },
+  "ae_in.net.4.bias": {
+    "file": "ae_in_net_4_bias.npy",
+    "shape": [
+      8
+    ],
+    "dtype": "float32"
+  },
+  "ae_in.net.6.weight": {
+    "file": "ae_in_net_6_weight.npy",
+    "shape": [
+      5,
+      8
+    ],
+    "dtype": "float32"
+  },
+  "ae_in.net.6.bias": {
+    "file": "ae_in_net_6_bias.npy",
+    "shape": [
+      5
+    ],
+    "dtype": "float32"
+  },
+  "ae_in.net.7.weight": {
+    "file": "ae_in_net_7_weight.npy",
+    "shape": [
+      5
+    ],
+    "dtype": "float32"
+  },
+  "ae_in.net.7.bias": {
+    "file": "ae_in_net_7_bias.npy",
+    "shape": [
+      5
+    ],
+    "dtype": "float32"
+  },
+  "ae_in.net.9.weight": {
+    "file": "ae_in_net_9_weight.npy",
+    "shape": [
+      2,
+      5
+    ],
+    "dtype": "float32"
+  },
+  "ae_in.net.9.bias": {
+    "file": "ae_in_net_9_bias.npy",
+    "shape": [
+      2
+    ],
+    "dtype": "float32"
+  },
+  "ae_out.net.0.weight": {
+    "file": "ae_out_net_0_weight.npy",
+    "shape": [
+      5,
+      2
+    ],
+    "dtype": "float32"
+  },
+  "ae_out.net.0.bias": {
+    "file": "ae_out_net_0_bias.npy",
+    "shape": [
+      5
+    ],
+    "dtype": "float32"
+  },
+  "ae_out.net.1.weight": {
+    "file": "ae_out_net_1_weight.npy",
+    "shape": [
+      5
+    ],
+    "dtype": "float32"
+  },
+  "ae_out.net.1.bias": {
+    "file": "ae_out_net_1_bias.npy",
+    "shape": [
+      5
+    ],
+    "dtype": "float32"
+  },
+  "ae_out.net.3.weight": {
+    "file": "ae_out_net_3_weight.npy",
+    "shape": [
+      8,
+      5
+    ],
+    "dtype": "float32"
+  },
+  "ae_out.net.3.bias": {
+    "file": "ae_out_net_3_bias.npy",
+    "shape": [
+      8
+    ],
+    "dtype": "float32"
+  },
+  "ae_out.net.4.weight": {
+    "file": "ae_out_net_4_weight.npy",
+    "shape": [
+      8
+    ],
+    "dtype": "float32"
+  },
+  "ae_out.net.4.bias": {
+    "file": "ae_out_net_4_bias.npy",
+    "shape": [
+      8
+    ],
+    "dtype": "float32"
+  },
+  "ae_out.net.6.weight": {
+    "file": "ae_out_net_6_weight.npy",
+    "shape": [
+      11,
+      8
+    ],
+    "dtype": "float32"
+  },
+  "ae_out.net.6.bias": {
+    "file": "ae_out_net_6_bias.npy",
+    "shape": [
+      11
+    ],
+    "dtype": "float32"
+  },
+  "ae_out.net.7.weight": {
+    "file": "ae_out_net_7_weight.npy",
+    "shape": [
+      11
+    ],
+    "dtype": "float32"
+  },
+  "ae_out.net.7.bias": {
+    "file": "ae_out_net_7_bias.npy",
+    "shape": [
+      11
+    ],
+    "dtype": "float32"
+  },
+  "ae_out.net.9.weight": {
+    "file": "ae_out_net_9_weight.npy",
+    "shape": [
+      14,
+      11
+    ],
+    "dtype": "float32"
+  },
+  "ae_out.net.9.bias": {
+    "file": "ae_out_net_9_bias.npy",
+    "shape": [
+      14
+    ],
+    "dtype": "float32"
+  },
+  "embed.input_bn.running_mean": {
+    "file": "embed_input_bn_running_mean.npy",
+    "shape": [
+      5
+    ],
+    "dtype": "torch.float32",
+    "is_buffer": true
+  },
+  "embed.input_bn.running_var": {
+    "file": "embed_input_bn_running_var.npy",
+    "shape": [
+      5
+    ],
+    "dtype": "torch.float32",
+    "is_buffer": true
+  },
+  "embed.input_bn.num_batches_tracked": {
+    "file": "embed_input_bn_num_batches_tracked.npy",
+    "shape": [],
+    "dtype": "torch.int64",
+    "is_buffer": true
+  }
+}
