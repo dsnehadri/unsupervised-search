@@ -6,10 +6,19 @@ import torch
 import torch.nn as nn
 import yaml
 
+#usage : python3 export_phase3.py -w /home/snehadri/repos/unsupervised-search/experiments/replication/training_2026.03.17.11.25.30/finalWeights.ckpt -c /home/snehadri/repos/unsupervised-search/config_files/replication_config.json -i /home/snehadri/repos/unsupervised-search/inputs/gluino_rpv_6j.h5
+
 from batcher import loadDataFromH5
 from model import StepLightning
 from model_blocks import (Encoder, DNN_block, AttnBlock,
                           pairwise, x_to_p4, ms_from_p4s, get_mse)
+
+def quantize_to_fixed(arr, W = 16, I = 5):
+    # """simulate ap_fixed<W, I> truncation"""
+    # F = W - I
+    # scale = 2.0**F
+    # return np.floor(arr * scale) / scale # floor to match HLS truncation
+    return arr # no-op for HLS validation
 
 # turns the batch normalization, which is just a constant at inference time, into a single linear operation
 def fuse_bn_into_linear(linear, bn):
@@ -39,8 +48,8 @@ def fuse_bn_into_linear(linear, bn):
     bn.weight.data.fill_(1.00)
     bn.bias.data.fill_(0)
     bn.running_mean.fill_(0)
-    bn.running_var.fill(1.0)
-    bn.eps(0)
+    bn.running_var.fill_(1.0)
+    bn.eps = 0
 
 def fuse_all_batchnorms(encoder):
     """find every DNN_block with input_bn and fold it"""
@@ -78,32 +87,32 @@ def export_weights(encoder, out_dir):
 def export_mha_decomposed(attn_block, label, out_dir):
     """split multiheaded attenion block [3E, E] weight into separate Q, K, V matrices, one GEMM in each AIE kernel"""
     mha = attn_block.attn
-    E = mha.embed_dm
-    mha_dir = os.path.joing(out_dir, "weights", "mha_decomposed")
+    E = mha.embed_dim
+    mha_dir = os.path.join(out_dir, "weights", "mha_decomposed")
     os.makedirs(mha_dir, exist_ok=True)
 
     if mha.in_proj_weight is not None:
-        w = mha.in_proj_weight.detach().numpy()
+        w = mha.in_proj_weight.detach().cpu().numpy()
         np.save(os.path.join(mha_dir, f"{label}_Wq.npy"), w[:E])
         np.save(os.path.join(mha_dir, f"{label}_Wk.npy"), w[E:2*E])
         np.save(os.path.join(mha_dir, f"{label}_Wv.npy"), w[2*E:])
 
     if mha.in_proj_weight is not None:
-        b = mha.in_proj_bias.detach().numpy()
+        b = mha.in_proj_bias.detach().cpu().numpy()
         np.save(os.path.join(mha_dir, f"{label}_bq.npy"), b[:E])
         np.save(os.path.join(mha_dir, f"{label}_bk.npy"), b[E:2*E])
         np.save(os.path.join(mha_dir, f"{label}_bv.npy"), b[2*E:])
 
-    np.save(os.path.join(mha_dir), f"{label}_Wo.npy", mha.out_proj.weight.detach().cpu().numpy())
+    np.save(os.path.join(mha_dir, f"{label}_Wo.npy"), mha.out_proj.weight.detach().cpu().numpy())
 
     if mha.out_proj.bias is not None:
-        np.save(os.path.join(mha_dir), f"{label}_bo.npy", mha.out_proj.bias.detech().cpu().numpy())
+        np.save(os.path.join(mha_dir, f"{label}_bo.npy"), mha.out_proj.bias.detach().cpu().numpy())
     
     if mha.bias_k is not None:
-        np.save(os.path.join(mha_dir), f"{label}_bias_k.npy", mha.bias_k.detach().cpu().numpy())
+        np.save(os.path.join(mha_dir, f"{label}_bias_k.npy"), mha.bias_k.detach().cpu().numpy())
 
     if mha.bias_v is not None:
-        np.save(os.path.join(mha_dir), f"{label}_bias_v.npy", mha.bias_v.detach().cpu().numpy())
+        np.save(os.path.join(mha_dir, f"{label}_bias_v.npy"), mha.bias_v.detach().cpu().numpy())
 
 def instrumented_forward(encoder, x_batch):
     """run encoder, capture intermediate tensors between kernels"""
@@ -111,20 +120,25 @@ def instrumented_forward(encoder, x_batch):
     vecs = {}
 
     def save(t, name):
-        vecs[name] = t.detach().cpu().numpy()
+        vecs[name] = t.detach().clone().cpu().numpy()
 
+    def quant(t):
+        return quantize_to_fixed(t)
+
+    encoder.eval()
     with torch.no_grad():
         originalx = x_batch
         save(originalx, "stage0_input_raw")
 
-        w = torch.stack(x_batch[:,:,1], x_batch[:,:,2], x_batch[:,:,3], -1)
-        mask = (x_batch[:,:,1] == 0).bool()
+        w = torch.stack([x_batch[:,:,1], x_batch[:,:,2], x_batch[:,:,3]], -1)
+        mask = (x_batch[:,:,0] == 0).bool()
         save(mask, "stage0_padding_mask")
 
         # stage 1 encoding
 
         x = encoder.embed(x_batch)
         x = x.masked_fill(mask.unsqueeze(-1).repeat(1, 1, x.shape[-1]).bool(), 0)
+        x = quant(x)
         save(x, "stage1_post_embedding")
 
         # stage 2 pairwise Wij
@@ -134,7 +148,8 @@ def instrumented_forward(encoder, x_batch):
             wij_raw = pairwise(w)
             save(wij_raw, "stage2_pairwise_raw")
             wij = encoder.mlp(wij_raw).squeeze(-1)
-            save(wij_raw, "stage2_post_mlp")
+            wij = quant(wij)
+            save(wij, "stage2_wij_post_mlp")
             wij_expanded = wij.repeat(encoder.obj_blocks[0].attn.num_heads, 1, 1)
 
         # stage 3 abc layers
@@ -143,26 +158,41 @@ def instrumented_forward(encoder, x_batch):
             tag = f"stage3_layer{ib}"
 
             # object self-attention
-            x = encoder.obj_blocks[ib](Q = x, K = x, V = x, key_padding_mask = mask.bool(),
-                                       attn_mask = wij_expanded if ib == 0 else None)
+            blk = encoder.obj_blocks[ib]
+            residual = x.clone()
+            attn_out, _ = blk.attn(query = x, key = x, value = x, key_padding_mask = mask.bool(),
+                                   attn_mask = wij_expanded if ib == 0 else None)
+            if attn_out.shape == residual.shape:
+                attn_out = attn_out + residual
+            attn_out = blk.post_attn_norm(attn_out)
+            attn_out = quant(attn_out)
+            save(attn_out, f"{tag}_post_attn_pre_ffn")
+
+            ffn_out = blk.ffwd(attn_out)
+            x = ffn_out + attn_out
+            x = blk.post_ffwd_norm(x)
             x = x.masked_fill(mask.unsqueeze(-1).repeat(1, 1, x.shape[-1]).bool(), 0)
+            x = quant(x)
             save(x, f"{tag}_post_obj_selfattn")
 
             # candidate building
             jet_choice = encoder.get_jet_choice(x)
             save(jet_choice, f"{tag}_jet_choice")
             c = torch.bmm(jet_choice.transpose(2,1), x)
+            c = quant(c)
             save(c, f"{tag}_candidates_embedded")
 
             # candidate self attn
             c = encoder.cand_blocks[ib](Q = c, K = c, V = c, key_padding_mask=None,
                                         attn_mask = None)
+            c = quant(c)
             save(c, f"{tag}_post_cand_selfattn")
 
             # cross attention
             x = encoder.cross_blocks[ib](Q = x, K = c, V = c, key_padding_mask = None,
                                          attn_mask =None)
             x = x.masked_fill(mask.unsqueeze(-1).repeat(1, 1, x.shape[-1]).bool(), 0)
+            x = quant(x)
             save(x, f"{tag}_post_cross_attn")
 
         #stage 4 final candidate building
@@ -171,6 +201,7 @@ def instrumented_forward(encoder, x_batch):
         save(jp4, "stage4_jet_p4")
 
         jet_choice = encoder.get_jet_choice(x)
+        jet_choice = quant(jet_choice)
         save(jet_choice, "stage4_final_jet_choice")
 
         candidates_p4 = torch.bmm(jet_choice.transpose(2,1), jp4)
@@ -179,17 +210,20 @@ def instrumented_forward(encoder, x_batch):
         cmass = ms_from_p4s(candidates_p4) / encoder.mass_scale
         save(cmass, "stage4_candidate_mass_scale")
 
-        c_ae = torch.cat([c[:, :, encoder.T:], cmass[:,:,None]], 1)
+        c_ae = torch.cat([c[:, :, encoder.T:], cmass[:,:,None]], -1)
+        c_ae = quant(c_ae)
         save(c_ae, "stage4_ae_input_features")
 
         # stage 5 autoencoder
 
         c0, c1 = c_ae[:,0], c_ae[:,1]
-        save(c0, "stage_ae_in_cand0")
-        save(c1, "stage_ae_in_cand1")
+        save(c0, "stage5_ae__in_cand0")
+        save(c1, "stage5_ae_in_cand1")
 
         c0_latent = encoder.ae_in(c0)
+        c0_latent = quant(c0_latent)
         c1_latent = encoder.ae_in(c1)
+        c1_latent = quant(c1_latent)
         save(c0_latent, "stage5_latent_cand0")
         save(c1_latent, "stage5_latent_cand1")
 
@@ -264,18 +298,7 @@ def export_value_ranges(vectors, weights_dir, out_dir):
                 "mean" : float(arr.mean()),
                 "std" : float(arr.std())
             }
-    with open(os.path.isfile(manifest_path)):
-        with open(manifest_path) as f:
-            manifest = json.load(f)
-        for param_name, info in manifest.items():
-            arr = np.load(os.path.join(weights_dir, info["file"]))
-            ranges[f"weights/{param_name}",] = {
-                "min" : float(arr.min()),
-                "max" : float(arr.max()),
-                "absmax" : float(np.abs(arr).max()),
-                "mean" : float(arr.mean()),
-                "std" : float(arr.std())
-            }
+
 
     with open(os.path.join(out_dir, "value_ranges.json"), "w") as f:
         json.dump(ranges, f, indent = 2)
@@ -316,6 +339,11 @@ def main():
 
     print("loading model...")
     model = StepLightning(**model_config["model"])
+
+    print("loading checkpoint: {args.weights}")
+    ckpt = torch.load(args.weights, map_location="cpu", weights_only=False)
+    model.load_state_dict(ckpt["state_dict"])
+
     model.eval()
     encoder = model.Encoder
     encoder.eval()
@@ -343,7 +371,7 @@ def main():
     print(f" Shape: {X.shape}")
 
     print("\n[4] running instrumented forward pass...")
-    vectors = instrumented_forward(encoder, X)
+    vectors = instrumented_forward(encoder, X[:1])
 
     print("\n [5] Saving test vectors...")
     save_test_vectors(vectors, args.outDir)
