@@ -16,7 +16,7 @@ def loadDataFromH5(
     with h5py.File(inFile, "r") as f:
 
         # energy
-        e = np.array(f['source']['e'])
+        e = np.array(f['source']['e'])/1000. # MeV->GeV, must match pt (below) and training units
         e = np.nan_to_num(e)
         e = np.log(e)
         e[e==-np.inf] = 0
