@@ -168,7 +168,13 @@ class Encoder(nn.Module):
                     wij = pairwise(w)
                     wij = self.mlp(wij)
                     wij = wij.squeeze(-1)
-                    wij = wij.repeat(self.obj_blocks[ib].attn.num_heads,1,1)
+                    # repeat_interleave, NOT repeat: torch's 3D attn_mask is
+                    # ordered batch-major (index = b*num_heads + h). repeat()
+                    # produced head-major, so in BATCHED runs every event's
+                    # heads received OTHER events' wij (batch-size-dependent!).
+                    # Single-event inference (and the FPGA pipelines) were
+                    # always correct.
+                    wij = wij.repeat_interleave(self.obj_blocks[ib].attn.num_heads, dim=0)
             else:
                 wij = None
 

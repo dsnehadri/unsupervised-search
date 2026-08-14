@@ -6,7 +6,7 @@ import torch
 import torch.nn as nn
 import yaml
 
-#usage : python3 export_phase3.py -w /home/snehadri/repos/unsupervised-search/experiments/replication/training_2026.03.17.11.25.30/finalWeights.ckpt -c /home/snehadri/repos/unsupervised-search/config_files/replication_config.json -i /home/snehadri/repos/unsupervised-search/inputs/gluino_rpv_6j.h5
+#usage : python3 export_phase3.py -w /home/snehadri/repos/unsupervised-search/experiments/replication/training_2026.03.27.20.27.35/finalWeights.ckpt -c /home/snehadri/repos/unsupervised-search/config_files/replication_config.json -i /home/snehadri/repos/unsupervised-search/inputs/gluino_rpv_6j.h5
 
 from batcher import loadDataFromH5
 from model import StepLightning
@@ -22,7 +22,7 @@ def quantize_to_fixed(arr, W = 16, I = 5):
 
 # turns the batch normalization, which is just a constant at inference time, into a single linear operation
 def fuse_bn_into_linear(linear, bn):
-    """
+    """x
     BN : y = gamma * (x - mu) / sqrt(var + eps) + beta
     rewritten as : y = diag(inv_std) @ x + bn_bias
     then combined with linear: out = W @ y + b
@@ -39,11 +39,13 @@ def fuse_bn_into_linear(linear, bn):
         inv_std = gamma / torch.sqrt(var + eps)
         bn_bias = beta - inv_std * mu
 
-        linear.weight.data = linear.weight.data * inv_std.unsqueeze(0)
+        
         if linear.bias is not None:
             linear.bias.data = linear.bias.data + linear.weight.data @ bn_bias
         else:
             linear.bias = nn.Parameter(linear.weight.data @ bn_bias)
+
+        linear.weight.data = linear.weight.data * inv_std.unsqueeze(0)
 
     bn.weight.data.fill_(1.00)
     bn.bias.data.fill_(0)
@@ -150,7 +152,9 @@ def instrumented_forward(encoder, x_batch):
             wij = encoder.mlp(wij_raw).squeeze(-1)
             wij = quant(wij)
             save(wij, "stage2_wij_post_mlp")
-            wij_expanded = wij.repeat(encoder.obj_blocks[0].attn.num_heads, 1, 1)
+            # batch-major expansion (see model_blocks.py fix): repeat() scrambled
+            # wij across events in batched exports, corrupting the golden tensors
+            wij_expanded = wij.repeat_interleave(encoder.obj_blocks[0].attn.num_heads, dim=0)
 
         # stage 3 abc layers
 
@@ -217,7 +221,7 @@ def instrumented_forward(encoder, x_batch):
         # stage 5 autoencoder
 
         c0, c1 = c_ae[:,0], c_ae[:,1]
-        save(c0, "stage5_ae__in_cand0")
+        save(c0, "stage5_ae_in_cand0")
         save(c1, "stage5_ae_in_cand1")
 
         c0_latent = encoder.ae_in(c0)
@@ -371,7 +375,7 @@ def main():
     print(f" Shape: {X.shape}")
 
     print("\n[4] running instrumented forward pass...")
-    vectors = instrumented_forward(encoder, X[:1])
+    vectors = instrumented_forward(encoder, X)
 
     print("\n [5] Saving test vectors...")
     save_test_vectors(vectors, args.outDir)
