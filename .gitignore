@@ -5,4 +5,5 @@ experiments/
 inputs/
 utils/__pycache__/
 
-*.npy
+*.npy# generated exports (recreate via export_phase3.py)
+phase3_export_retrained/
