@@ -86,35 +86,6 @@
     ],
     "dtype": "float32"
   },
-  "embed.net.7.weight": {
-    "file": "embed_net_7_weight.npy",
-    "shape": [
-      16
-    ],
-    "dtype": "float32"
-  },
-  "embed.net.7.bias": {
-    "file": "embed_net_7_bias.npy",
-    "shape": [
-      16
-    ],
-    "dtype": "float32"
-  },
-  "embed.net.9.weight": {
-    "file": "embed_net_9_weight.npy",
-    "shape": [
-      16,
-      16
-    ],
-    "dtype": "float32"
-  },
-  "embed.net.9.bias": {
-    "file": "embed_net_9_bias.npy",
-    "shape": [
-      16
-    ],
-    "dtype": "float32"
-  },
   "mlp.net.0.weight": {
     "file": "mlp_net_0_weight.npy",
     "shape": [
