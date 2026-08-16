@@ -3,7 +3,7 @@
     "encoder_config": {
       "embed_input_dim": 5,
       "embed_dim": 16,
-      "embed_nlayers": 3,
+      "embed_nlayers": 2,
       "mlp_input_dim": 3,
       "mlp_dim": 16,
       "mlp_nlayers": 3,
