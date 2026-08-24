@@ -25,7 +25,7 @@ class StepLightning(pl.LightningModule):
 
         # use the weights hyperparameters
         if weights: 
-            ckpt = torch.load(weights,map_location=self.device)
+            ckpt = torch.load(weights,map_location=self.device,weights_only=False)
             self.load_state_dict(ckpt["state_dict"])
 
         if quantize_config is not None:
