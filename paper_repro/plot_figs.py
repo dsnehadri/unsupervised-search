@@ -1,20 +1,24 @@
 #!/usr/bin/env python
 """Reproduce Figs 2 & 3 of arXiv:2309.05728 from model outputs (figdata.npz)."""
+import os
 import numpy as np, matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.ticker import MultipleLocator, AutoMinorLocator
 from matplotlib.lines import Line2D
 
-d = np.load("figdata.npz")
+IN  = os.environ.get("IN","figdata.npz")
+PFX = os.environ.get("PFX","")
+TAG = os.environ.get("TAG","")
+d = np.load(IN)
 
 # ---- paper decay-structure labels (Table I) and colours ----
 SIG = [
-    ("gluino_rpv_6j",     r"$\tilde g\tilde g\to 2\times j(jj)$   [6j]",   "#1f77b4"),  # blue
-    ("gluino_rpv_10j",    r"$\tilde g\tilde g\to 2\times jj(jjj)$ [10j]",  "#ff7f0e"),  # orange
-    ("stop_rpv_12j",      r"$\tilde t\tilde t\to 2\times jjj(jjj)$[12j]",  "#2ca02c"),  # green
-    ("squark_rpv_8j_WZH", r"$\tilde q\tilde q\to 2\times jj(jj)$  [8j]",   "#d62728"),  # red
-    ("squark_rpv_8j",     r"$\tilde q\tilde q\to 2\times j(jjj)$  [8j]",   "#9467bd"),  # purple
+    ("gluino_rpv_6j",          r"$XX^{1500}\to 2\times j(jj)$   [6j]",   "#1f77b4"),
+    ("gluino_rpv_10j",         r"$XX^{1500}\to 2\times jj(jjj)$ [10j]",  "#ff7f0e"),
+    ("stop_rpv_12j",           r"$XX^{1500}\to 2\times jjj(jjj)$[12j]",  "#2ca02c"),
+    ("squark_rpv_8j_WZH_2000", r"$XX^{2000}\to 2\times jj(jj)$  [8j]",   "#d62728"),
+    ("squark_rpv_8j_2000",     r"$XX^{2000}\to 2\times j(jjj)$  [8j]",   "#9467bd"),
 ]
 
 def paper_axes(ax):
@@ -50,7 +54,7 @@ axm.xaxis.set_major_locator(MultipleLocator(500)); axm.xaxis.set_minor_locator(A
 axm.yaxis.set_minor_locator(AutoMinorLocator(4))
 paper_axes(axm)
 axm.legend(frameon=False, fontsize=11, loc="upper right", handlelength=1.3, labelspacing=0.3)
-axm.set_title("Fig. 2 (top) — average reconstructed mass", fontsize=12, loc="left", pad=8)
+axm.set_title(f"Fig. 2 (top) — average reconstructed mass{TAG}", fontsize=12, loc="left", pad=8)
 
 # --- bottom: reconstruction loss ---
 frac_hist(axl, np.log(d["qcd_background__loss"][d["qcd_background__loss"]>0]), lbins, "black", "Background", lw=1.8)
@@ -65,11 +69,11 @@ axl.yaxis.set_minor_locator(AutoMinorLocator(4))
 paper_axes(axl)
 axl.text(0.015, 0.97, "low loss = background-like\nhigh loss = anomalous (signal)",
          transform=axl.transAxes, va="top", fontsize=10, color="#444444")
-axl.set_title("Fig. 2 (bottom) — autoencoder reconstruction loss", fontsize=12, loc="left", pad=8)
+axl.set_title(f"Fig. 2 (bottom) — autoencoder reconstruction loss{TAG}", fontsize=12, loc="left", pad=8)
 
 fig.tight_layout()
-fig.savefig("fig2_reproduction.png", dpi=200, bbox_inches="tight")
-fig.savefig("fig2_reproduction.pdf", bbox_inches="tight")
+fig.savefig(f"fig2_reproduction{PFX}.png", dpi=200, bbox_inches="tight")
+fig.savefig(f"fig2_reproduction{PFX}.pdf", bbox_inches="tight")
 print("saved fig2_reproduction.png/pdf")
 
 # ============================ FIGURE 3 ============================
@@ -102,8 +106,8 @@ ax.yaxis.set_minor_locator(AutoMinorLocator(4))
 paper_axes(ax)
 ax.legend(frameon=False, fontsize=10.5, loc="upper right", handlelength=1.8, labelspacing=0.35,
           title="(peak, FWHM) [GeV]", title_fontsize=10)
-ax.set_title("Fig. 3 — last vs first ABC layer vs min-mass-asymmetry", fontsize=12, loc="left", pad=8)
+ax.set_title(f"Fig. 3 — last vs first ABC layer vs min-mass-asymmetry{TAG}", fontsize=12, loc="left", pad=8)
 fig3.tight_layout()
-fig3.savefig("fig3_reproduction.png", dpi=200, bbox_inches="tight")
-fig3.savefig("fig3_reproduction.pdf", bbox_inches="tight")
+fig3.savefig(f"fig3_reproduction{PFX}.png", dpi=200, bbox_inches="tight")
+fig3.savefig(f"fig3_reproduction{PFX}.pdf", bbox_inches="tight")
 print("saved fig3_reproduction.png/pdf")

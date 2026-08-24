@@ -9,15 +9,16 @@ extracts, in consistent GeV units:
   - brute-force minimum-mass-asymmetry mass (Fig 3 dashed baseline)
 Results cached to figdata.npz.
 """
-import json, itertools
+import os, json, itertools
 import numpy as np, torch, h5py
 
 from model import StepLightning
 from model_blocks import x_to_p4, ms_from_p4s
 from batcher import loadDataFromH5
 
-CFG = "config_files/2309.05728/optimal_T2.json"
-W   = "config_files/2309.05728/finalWeights.ckpt"
+CFG = os.environ.get("CFG","config_files/2309.05728/optimal_T2.json")
+W   = os.environ.get("W","config_files/2309.05728/finalWeights.ckpt")
+OUT = os.environ.get("OUT","figdata.npz")
 SAMPLES = {
     "qcd_background":    "inputs/qcd_background.h5",
     "gluino_rpv_6j":     "inputs/gluino_rpv_6j.h5",
@@ -25,6 +26,8 @@ SAMPLES = {
     "stop_rpv_12j":      "inputs/stop_rpv_12j.h5",
     "squark_rpv_8j":     "inputs/squark_rpv_8j.h5",
     "squark_rpv_8j_WZH": "inputs/squark_rpv_8j_WZH.h5",
+    "squark_rpv_8j_2000":     "inputs/squark_rpv_8j_2000.h5",
+    "squark_rpv_8j_WZH_2000": "inputs/squark_rpv_8j_WZH_2000.h5",
 }
 
 cfg = json.load(open(CFG))
@@ -51,7 +54,7 @@ def forward_capture(x):
     for ib in range(len(enc.obj_blocks)):
         if enc.doWij and ib == 0:
             wij = enc.mlp(_pairwise(w)).squeeze(-1)
-            wij = wij.repeat(enc.obj_blocks[ib].attn.num_heads, 1, 1)
+            wij = wij.repeat_interleave(enc.obj_blocks[ib].attn.num_heads, dim=0)
         xe = enc.obj_blocks[ib](Q=xe, K=xe, V=xe, key_padding_mask=mask.bool(), attn_mask=wij)
         xe = xe.masked_fill(mask.unsqueeze(-1).repeat(1, 1, xe.shape[-1]).bool(), 0)
         jet_choice = enc.get_jet_choice(xe)
@@ -148,5 +151,5 @@ for name, path in SAMPLES.items():
           f"mfirst_med={np.median(results[name+'__mfirst']):6.0f} "
           f"logloss_med={np.median(np.log(results[name+'__loss'][results[name+'__loss']>0])):+.2f}")
 
-np.savez("figdata.npz", **results)
-print("saved figdata.npz")
+np.savez(OUT, **results)
+print("saved "+OUT)
