@@ -13,7 +13,10 @@ ISR=float(os.environ.get("ISR","0.5")); RAND=float(os.environ.get("RAND","2.0"))
 LR=float(os.environ.get("LR","0.001")); EPOCHS=int(os.environ.get("EPOCHS","40"))
 NTRAIN=int(os.environ.get("NTRAIN","150000")); OUT=os.environ.get("OUT","/tmp/rt_tune/best.ckpt")
 os.makedirs(os.path.dirname(OUT),exist_ok=True)
-cfg=json.load(open("config_files/replication_config.json")); torch.manual_seed(0)
+# CFG / SEED / DEV are additive: the defaults reproduce the original behaviour.
+CFG=os.environ.get("CFG","config_files/replication_config.json"); SEED=int(os.environ.get("SEED","0"))
+DEV=torch.device(os.environ.get("DEV","cpu"))
+cfg=json.load(open(CFG)); torch.manual_seed(SEED)
 
 def load(fn,n=None):
     with h5py.File(fn,"r") as f:
@@ -27,11 +30,11 @@ def load(fn,n=None):
 Xtr=load("inputs/qcd_background.h5",NTRAIN)
 Xbk=load("inputs/qcd_background.h5",NTRAIN+6000)[NTRAIN:]        # held-out bkg
 sig={k:load(f"inputs/{k}.h5") for k in ["gluino_rpv_6j","squark_rpv_8j_WZH","gluino_rpv_10j","stop_rpv_12j"]}
-enc=Encoder(**cfg["model"]["encoder_config"]); opt=torch.optim.Adam(enc.parameters(),lr=LR)
+enc=Encoder(**cfg["model"]["encoder_config"]).to(DEV); opt=torch.optim.Adam(enc.parameters(),lr=LR)
 bs=cfg["batch_size"]
 
 def fwd(x,train):
-    enc.train(train)
+    enc.train(train); x=x.to(DEV)
     w=torch.stack([x[:,:,1],x[:,:,2],x[:,:,3]],-1); mask=(x[:,:,0]==0).bool()
     return enc(x,w,mask)
 
@@ -39,7 +42,7 @@ def fwd(x,train):
 def scores(X):
     r,c=[],[]
     for i in range(0,X.shape[0],4096):
-        l,xl,_,_=fwd(X[i:i+4096],False); r.append(l.numpy()); c.append(xl.numpy())
+        l,xl,_,_=fwd(X[i:i+4096],False); r.append(l.cpu().numpy()); c.append(xl.cpu().numpy())
     return np.concatenate(r),np.concatenate(c)
 
 def auc(xb,xs):
@@ -50,7 +53,7 @@ best={"metric":-1}
 for ep in range(EPOCHS):
     perm=torch.randperm(Xtr.shape[0])
     for i in range(0,Xtr.shape[0],bs):
-        x=Xtr[perm[i:i+bs]]
+        x=Xtr[perm[i:i+bs]].to(DEV)
         loss,xloss,cand,jc=fwd(x,True)
         isr=cand[:,2]; isr_e=torch.sqrt(isr[:,1]**2+isr[:,2]**2+m2s_from_p4s(isr))
         real=(x[:,:,0]!=0); pfrac=torch.stack([(jc[:,:,c]*real).sum() for c in range(2)]).sum()/real.sum().clamp(min=1)
